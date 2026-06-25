@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Ultimate Sibling Challenge</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#ffd6e8,#d9f7ff,#fff4c2);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff5fa2;
+        }
+
+        button {
+            background: #ff8fab;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 80%;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #quizScreen, #resultScreen {
+            display: none;
+        }
+
+        #timer, #score {
+            font-size: 20px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .confetti {
+            position: fixed;
+            top: -10px;
+            font-size: 25px;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="welcomeScreen">
+    <h1>🎮 The Ultimate Sibling Challenge 🎮</h1>
+    <h2>Aastha Edition 😎</h2>
+
+    <p>
+        Think you know your sibling well?<br><br>
+        Prove it by answering these questions! 😈
+    </p>
+
+    <button onclick="startGame()">Start Challenge 🚀</button>
+</div>
+
+<div class="container" id="quizScreen">
+    <div id="score">Score: 0</div>
+    <div id="timer">Time Left: 15</div>
+
+    <h2 id="question"></h2>
+
+    <div id="options"></div>
+</div>
+
+<div class="container" id="resultScreen">
+    <h1 id="resultTitle"></h1>
+    <h2 id="finalScore"></h2>
+    <p id="message"></p>
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"What is my favourite fruit? 🥭",
+options:["Apple","Mango","Banana","Orange"],
+answer:"Mango"
+},
+
+{
+question:"Which sweet do I love the most? 🍬",
+options:["Gulab Jamun","Chocolate Cake","Kaju Katli","Rasgulla"],
+answer:"Kaju Katli"
+},
+
+{
+question:"Which street food is my favourite? 😋",
+options:["Pani Puri","Samosa","Bhel","Vada Pav"],
+answer:"Pani Puri"
+},
+
+{
+question:"What is my favourite colour? 🤍",
+options:["Pink","White","Black","Blue"],
+answer:"White"
+},
+
+{
+question:"Which movie is my favourite? 🎸",
+options:["Rockstar","YJHD","Tamasha","Barfi"],
+answer:"Rockstar"
+},
+
+{
+question:"My dream destination is? ✈️",
+options:["Paris","USA","Japan","London"],
+answer:"USA"
+},
+
+{
+question:"Who is my favourite celebrity? ❤️",
+options:["Shah Rukh Khan","Ranbir Kapoor","Salman Khan","Vicky Kaushal"],
+answer:"Ranbir Kapoor"
+},
+
+{
+question:"My favourite hobby is? 📚",
+options:["Dancing","Reading","Gaming","Cooking"],
+answer:"Reading"
+},
+
+{
+question:"Which cartoon did we love? 🐱",
+options:["Shinchan","Doraemon","Tom & Jerry","Pokemon"],
+answer:"Doraemon"
+},
+
+{
+question:"Our first trip together was to? 🛕",
+options:["Goa","Delhi","Varanasi","Jaipur"],
+answer:"Varanasi"
+},
+
+{
+question:"What happened when Aastha went to her friend's house in childhood? 😂",
+options:[
+"Mom scolded her",
+"Mom tied her to the bed",
+"She got lost",
+"Nothing happened"
+],
+answer:"Mom tied her to the bed"
+},
+
+{
+question:"What nickname do we use? 😆",
+options:["Chotu","Pinky","Motu","Babli"],
+answer:"Chotu"
+},
+
+{
+question:"Who steals clothes more? 👗",
+options:["Me","Aastha","Mom","Dad"],
+answer:"Aastha"
+},
+
+{
+question:"Which statement is true? 😂",
+options:[
+"Aastha goes to college daily",
+"Aastha never bunks",
+"Aastha magically disappears at college time",
+"Aastha loves early lectures"
+],
+answer:"Aastha magically disappears at college time"
+}
+
+];
+
+let current = 0;
+let score = 0;
+let time = 15;
+let timer;
+
+function startGame(){
+    document.getElementById("welcomeScreen").style.display="none";
+    document.getElementById("quizScreen").style.display="block";
+    showQuestion();
+}
+
+function showQuestion(){
+
+    if(current >= questions.length){
+        endGame();
+        return;
+    }
+
+    clearInterval(timer);
+
+    time = 15;
+    document.getElementById("timer").innerHTML =
+    "Time Left: " + time;
+
+    timer = setInterval(()=>{
+        time--;
+        document.getElementById("timer").innerHTML =
+        "Time Left: " + time;
+
+        if(time==0){
+            current++;
+            showQuestion();
+        }
+
+    },1000);
+
+    let q = questions[current];
+
+    document.getElementById("question").innerHTML =
+    q.question;
+
+    let optionsHTML="";
+
+    q.options.forEach(option=>{
+        optionsHTML += `
+        <button onclick="checkAnswer('${option}')">
+        ${option}
+        </button><br>`;
+    });
+
+    document.getElementById("options").innerHTML =
+    optionsHTML;
+}
+
+function checkAnswer(option){
+
+    if(option === questions[current].answer){
+        score++;
+    }
+
+    document.getElementById("score").innerHTML =
+    "Score: " + score;
+
+    current++;
+    showQuestion();
+}
+
+function endGame(){
+
+    clearInterval(timer);
+
+    document.getElementById("quizScreen").style.display="none";
+    document.getElementById("resultScreen").style.display="block";
+
+    document.getElementById("finalScore").innerHTML =
+    `You scored ${score} out of ${questions.length}`;
+
+    if(score >= 10){
+
+        document.getElementById("resultTitle").innerHTML =
+        "🏆 Congratulations Aastha!";
+
+        document.getElementById("message").innerHTML =
+        "You officially know your sibling really well! 💖🎉";
+
+        createConfetti();
+
+    } else {
+
+        document.getElementById("resultTitle").innerHTML =
+        "😂 Oops!";
+
+        document.getElementById("message").innerHTML =
+        "Looks like all those college bunks have affected your memory 😂";
+    }
+}
+
+function createConfetti(){
+
+    for(let i=0;i<50;i++){
+
+        let c = document.createElement("div");
+
+        c.classList.add("confetti");
+
+        c.innerHTML = ["🎉","💖","✨","🎊"][Math.floor(Math.random()*4)];
+
+        c.style.left = Math.random()*100 + "vw";
+
+        c.style.animationDuration =
+        (Math.random()*3+2)+"s";
+
+        document.body.appendChild(c);
+    }
+}
+
+</script>
+
+</body>
+</html>
